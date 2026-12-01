@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -8,9 +9,11 @@ pipeline {
             }
         }
 
-        stage('Git') {
+        stage('Git Checkout') {
             steps {
-                git 'https://github.com/shubham-3738/Jenkinspipeline.git'
+                echo 'Repository already checked out by Jenkins!'
+                sh 'git branch --show-current'
+                sh 'git log -1 --oneline'
             }
         }
 
@@ -30,6 +33,15 @@ pipeline {
             steps {
                 echo 'Deployment stage completed!'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'PIPELINE EXECUTED SUCCESSFULLY!'
+        }
+        failure {
+            echo 'PIPELINE FAILED!'
         }
     }
 }
